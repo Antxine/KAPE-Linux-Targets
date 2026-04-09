@@ -1,0 +1,38 @@
+Description: Linux passwd and shadow files
+Author: Antoine
+Version: 1.0
+Id: 4f8a1c2e-3b7d-4e9f-a012-5c6d7e8f9a0b
+RecreateDirectories: true
+Targets:
+    -
+        Name: Linux passwd
+        Category: Linux
+        Path: .\\etc
+        Recursive: false
+        FileMask: "passwd"
+        Comment: "Linux user account database. Contains username, UID, GID, home directory and shell for each user."
+    -
+        Name: Linux passwd backup
+        Category: Linux
+        Path: .\\etc
+        Recursive: false
+        FileMask: "passwd-"
+        Comment: "Backup of passwd file, created automatically by useradd/usermod/userdel."
+    -
+        Name: Linux shadow
+        Category: Linux
+        Path: .\\etc
+        Recursive: false
+        FileMask: "shadow"
+        Comment: "Contains hashed passwords and password policy per user. Readable only by root."
+    -
+        Name: Linux shadow backup
+        Category: Linux
+        Path: .\\etc
+        Recursive: false
+        FileMask: "shadow-"
+        Comment: "Backup of shadow file."
+
+# Documentation
+# https://man7.org/linux/man-pages/man5/passwd.5.html
+# https://man7.org/linux/man-pages/man5/shadow.5.html
